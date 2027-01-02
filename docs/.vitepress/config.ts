@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { GITHUB_URL } from './constants.ts'
+import { REPOS } from './constants.ts'
 
 const sidebar = [
   {
@@ -7,6 +7,7 @@ const sidebar = [
     items: [
       { text: 'Getting Started', link: '/guide/getting-started' },
       { text: 'Anime Extensions', link: '/extensions/' },
+      { text: 'Manga Extensions', link: '/manga/' },
     ],
   },
   {
@@ -30,7 +31,7 @@ const sidebar = [
 export default defineConfig({
   lang: 'en-US',
   title: "Dion's Extensions",
-  description: 'Personal anime extension repository for Anikku and Aniyomi.',
+  description: 'Personal anime and manga extension repositories for Anikku, Aniyomi and Mihon.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
@@ -39,7 +40,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#5f67ee' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: "Dion's Extensions" }],
-    ['meta', { property: 'og:description', content: 'Personal anime extension repository for Anikku and Aniyomi.' }],
+    ['meta', { property: 'og:description', content: 'Personal anime and manga extension repositories for Anikku, Aniyomi and Mihon.' }],
     ['meta', { property: 'og:image', content: 'https://dipen17s.github.io/logo.png' }],
   ],
   sitemap: { hostname: 'https://dipen17s.github.io' },
@@ -48,16 +49,26 @@ export default defineConfig({
     siteTitle: "Dion's Extensions",
     nav: [
       { text: 'Guide', link: '/guide/getting-started', activeMatch: '/guide/' },
-      { text: 'Anime Extensions', link: '/extensions/', activeMatch: '/extensions/' },
+      {
+        text: 'Extensions',
+        activeMatch: '/(extensions|manga)/',
+        items: [
+          { text: 'Anime Extensions', link: '/extensions/' },
+          { text: 'Manga Extensions', link: '/manga/' },
+        ],
+      },
     ],
     sidebar: {
       '/guide/': sidebar,
       '/extensions/': sidebar,
+      '/manga/': sidebar,
       '/faq': sidebar,
       '/about': sidebar,
     },
     search: { provider: 'local' },
-    socialLinks: [{ icon: 'github', link: GITHUB_URL, ariaLabel: 'GitHub repository' }],
+    socialLinks: [
+      { icon: 'github', link: REPOS.anime.githubUrl, ariaLabel: 'Anime repository on GitHub' },
+    ],
     outline: { level: [2, 3], label: 'On this page' },
     editLink: {
       pattern: 'https://github.com/dipen17s/dipen17s.github.io/edit/source/docs/:path',
@@ -65,8 +76,8 @@ export default defineConfig({
     },
     lastUpdated: { text: 'Last updated', formatOptions: { dateStyle: 'medium' } },
     footer: {
-      message: 'Not affiliated with Aniyomi, Anikku, Yūzōnō or any content provider.',
-      copyright: 'Built on the Yūzōnō anime-extensions framework.',
+      message: 'Not affiliated with Aniyomi, Anikku, Mihon, Yūzōnō, Keiyoushi or any content provider.',
+      copyright: 'Anime built on Yūzōnō anime-extensions. Manga built on Keiyoushi extensions-source.',
     },
   },
 })

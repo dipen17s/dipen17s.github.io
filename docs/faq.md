@@ -23,8 +23,12 @@ When a new version is published, your app shows an **Update** button in **Browse
 
 ## Can I request a site?
 
-Open an issue on the [GitHub repository](https://github.com/dipen17s/Dion-anime-repo). Sites that use DRM can't be supported.
+Open an issue on the [anime repository](https://github.com/dipen17s/Dion-anime-repo) or the [manga repository](https://github.com/dipen17s/Dion-manga-repo) on GitHub. Sites that use DRM can't be supported.
 
-## Is this affiliated with Aniyomi, Anikku or Yūzōnō?
+## Which app do I need?
+
+Anikku or Aniyomi for the anime repository, Mihon for the manga repository. Both repositories are signed with the same key.
+
+## Is this affiliated with Aniyomi, Anikku, Mihon, Yūzōnō or Keiyoushi?
 
 No. This repository is independent and has no affiliation with those projects or with any content provider. Please don't ask for help with these extensions in their official support channels.

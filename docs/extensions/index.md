@@ -10,6 +10,8 @@ next: false
 
 # Anime Extensions
 
+Anime, drama and movie extensions for **Anikku** and **Aniyomi**. Looking for manga? See [Manga Extensions](/manga/).
+
 <AddRepo />
 
 ::: danger Caution

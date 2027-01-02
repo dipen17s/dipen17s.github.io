@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, reactive, ref } from 'vue'
-import { INDEX_URL, META_URL, RAW, SOURCE_TREE } from '../../constants.ts'
+import { REPOS, type Kind } from '../../constants.ts'
+
+const props = withDefaults(defineProps<{ kind?: Kind }>(), { kind: 'anime' })
+const repo = REPOS[props.kind]
 
 interface IndexSource { name: string; lang: string; id: string; baseUrl?: string }
 interface IndexEntry { name: string; pkg: string; apk: string; lang: string; code: number; version: string; nsfw: number; sources?: IndexSource[] }
 interface Row {
   id: string; name: string; pkg: string; shortPkg: string; lang: string; version: string; nsfw: boolean
-  iconUrl: string; apkUrl: string; sourceUrl: string; description: string
+  iconUrl: string; apkUrl: string; sourceUrl: string | null; description: string
 }
 
-const CACHE_KEY = 'dion-ext-index-v1'
+const CACHE_KEY = `dion-ext-index-v2-${props.kind}`
 const CACHE_MS = 10 * 60 * 1000
 
 const rows = ref<Row[]>([])
@@ -41,8 +44,8 @@ async function load(force = false) {
     }
     if (!data) {
       const [index, meta] = await Promise.all([
-        getJson<IndexEntry[]>(INDEX_URL),
-        getJson<Record<string, { description?: string }>>(META_URL).catch(() => ({})),
+        getJson<IndexEntry[]>(repo.indexUrl),
+        getJson<Record<string, { description?: string }>>(repo.metaUrl).catch(() => ({})),
       ])
       if (!Array.isArray(index)) throw new Error('Unexpected index format')
       data = { index, meta }
@@ -52,16 +55,16 @@ async function load(force = false) {
       const module = e.pkg.split('.').pop() ?? e.pkg
       const src = e.sources?.[0]
       return {
-        id: src?.id ?? e.pkg,
-        name: src?.name ?? e.name.replace(/^Aniyomi: /, ''),
+        id: props.kind === 'anime' ? (src?.id ?? e.pkg) : `manga-${src?.id ?? e.pkg}`,
+        name: src?.name ?? e.name.replace(repo.namePrefix, ''),
         pkg: e.pkg,
-        shortPkg: e.pkg.replace('eu.kanade.tachiyomi.animeextension.', ''),
+        shortPkg: e.pkg.replace(repo.pkgPrefix, ''),
         lang: src?.lang ?? e.lang ?? 'all',
         version: e.version,
         nsfw: e.nsfw === 1,
-        iconUrl: `${RAW}/icon/${e.pkg}.png`,
-        apkUrl: `${RAW}/apk/${e.apk}`,
-        sourceUrl: `${SOURCE_TREE}/${e.lang}/${module}`,
+        iconUrl: `${repo.raw}/icon/${e.pkg}.png`,
+        apkUrl: `${repo.raw}/apk/${e.apk}`,
+        sourceUrl: repo.sourceTree ? `${repo.sourceTree}/${e.lang}/${module}` : null,
         description: data!.meta[module]?.description ?? '',
       }
     })
@@ -156,7 +159,7 @@ const hasFilters = computed(() => filters.search || filters.lang || filters.cont
       </div>
 
       <section v-for="(g, gi) in groups" :key="g.lang" class="group">
-        <h2 :id="`lang-${g.lang}`">
+        <h2 :id="kind === 'anime' ? `lang-${g.lang}` : `manga-lang-${g.lang}`">
           <span>{{ langName(g.lang) }}</span>
           <span v-if="gi === 0" class="total"><b>{{ filtered.length }}</b> of {{ rows.length }} extensions</span>
         </h2>
@@ -170,7 +173,7 @@ const hasFilters = computed(() => filters.search || filters.lang || filters.cont
             <div class="lower">{{ r.shortPkg }}</div>
           </div>
           <Badge :type="r.nsfw ? 'danger' : 'tip'" :text="`${r.nsfw ? '18+' : 'Safe'} · v${r.version}`" />
-          <a :href="r.sourceUrl" class="icon-btn" title="Source code" aria-label="Source code" target="_blank" rel="noopener">
+          <a v-if="r.sourceUrl" :href="r.sourceUrl" class="icon-btn" title="Source code" aria-label="Source code" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8.7 15.9 4.8 12l3.9-3.9L7.3 6.7 2 12l5.3 5.3zm6.6 0 3.9-3.9-3.9-3.9 1.4-1.4L22 12l-5.3 5.3z" /></svg>
           </a>
           <a :href="r.apkUrl" class="icon-btn download" title="Download APK" aria-label="Download APK">

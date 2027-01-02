@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { INDEX_URL } from '../../constants.ts'
+import { computed, ref } from 'vue'
+import { REPOS, type Kind } from '../../constants.ts'
+
+const props = withDefaults(defineProps<{ kind?: Kind; legacy?: boolean }>(), { kind: 'anime', legacy: false })
+const url = computed(() => (props.legacy ? REPOS[props.kind].indexUrl : REPOS[props.kind].addUrl))
 
 const copied = ref<'idle' | 'ok' | 'fail'>('idle')
 async function copy() {
   try {
-    await navigator.clipboard.writeText(INDEX_URL)
+    await navigator.clipboard.writeText(url.value)
     copied.value = 'ok'
   } catch {
     // Older browsers / insecure contexts: fall back to a hidden textarea.
     const t = document.createElement('textarea')
-    t.value = INDEX_URL
+    t.value = url.value
     document.body.appendChild(t)
     t.select()
     copied.value = document.execCommand('copy') ? 'ok' : 'fail'
@@ -22,7 +25,7 @@ async function copy() {
 
 <template>
   <div class="repo-url">
-    <code class="url">{{ INDEX_URL }}</code>
+    <code class="url">{{ url }}</code>
     <button type="button" class="copy" :aria-label="'Copy repository URL'" @click="copy">
       {{ copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Copy failed' : 'Copy' }}
     </button>

@@ -12,7 +12,7 @@ description: Install, update and configure extensions.
 3. Tap **Install** next to an extension and accept Android's install prompt.
 4. The extension appears under **Browse → Sources**.
 
-You can also download an APK directly from the [Anime Extensions](/extensions/) page and open it on your phone.
+You can also download an APK directly from the [Anime Extensions](/extensions/) or [Manga Extensions](/manga/) page and open it on your phone.
 
 ## Update
 
@@ -20,7 +20,7 @@ When a new version is published, an **Update** button appears next to the extens
 
 ## Extension settings
 
-Long-press an extension (or tap it, then the gear icon) to open its settings. Most extensions let you choose:
+Long-press an extension (or tap it, then the gear icon) to open its settings. Most anime extensions let you choose:
 
 - **Preferred version**: Sub, Dub or Hard Sub.
 - **Preferred quality**: 1080p, 720p and so on.

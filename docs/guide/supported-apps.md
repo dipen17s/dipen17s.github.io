@@ -5,12 +5,13 @@ description: Which apps these extensions work with.
 
 # Supported Applications
 
-These extensions are built on the Yūzōnō anime-extensions framework (extension library 16).
+| App | Repository | Support | Notes |
+| --- | --- | --- | --- |
+| **Anikku** | Anime | Recommended | Every anime extension is tested here first. |
+| **Aniyomi** | Anime | Supported | Version 0.15.2 or newer. |
+| **Mihon** | Manga | Recommended | Every manga extension is tested here first. |
 
-| App | Support | Notes |
-| --- | --- | --- |
-| **Anikku** | Recommended | Every extension is tested here first. |
-| **Aniyomi** | Supported | Version 0.15.2 or newer. |
+Anime extensions are built on the Yūzōnō anime-extensions framework (extension library 16). Manga extensions are built on Keiyoushi's extensions-source (extension library 1.6).
 
 Other forks may work but aren't tested.
 

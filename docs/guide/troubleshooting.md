@@ -7,7 +7,7 @@ description: Fixes for the most common problems.
 
 ## The extension list is empty or shows "obsolete"
 
-Update Anikku or Aniyomi to the latest version. Then go to **Browse → Extensions** and pull down to refresh.
+Update Anikku, Aniyomi or Mihon to the latest version. Then go to **Browse → Extensions** and pull down to refresh.
 
 ## "Open in WebView" or a Cloudflare error
 
@@ -16,6 +16,11 @@ Some sites check for a real browser first.
 1. Open the title or the source, then tap the **globe icon** to open it in WebView.
 2. Wait until the site's page loads fully.
 3. Go back and try again.
+
+## Manga pages don't load
+
+- Open the series in WebView once, then go back and retry.
+- Pull down on the chapter list to refresh it. Old chapter links can expire.
 
 ## Video won't play or says "loading failed"
 
