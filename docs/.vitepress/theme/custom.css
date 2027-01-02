@@ -1,0 +1,35 @@
+:root {
+  --vp-c-brand-1: #e8466a;
+  --vp-c-brand-2: #d63a5d;
+  --vp-c-brand-3: #c22f52;
+  --vp-c-brand-soft: rgba(232, 70, 106, 0.14);
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+  --vp-home-hero-image-background-image: none;
+}
+.dark {
+  --vp-c-brand-1: #ff6f8d;
+  --vp-c-brand-2: #f45a7b;
+  --vp-c-brand-3: #e8466a;
+  --vp-c-brand-soft: rgba(255, 111, 141, 0.16);
+}
+.vp-doc a { text-decoration: none; }
+.vp-doc a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.home-content { max-width: 1152px; margin: 0 auto; padding: 0 24px 48px; }
+@media (min-width: 640px) { .home-content { padding: 0 48px 64px; } }
+@media (min-width: 960px) { .home-content { padding: 0 64px 64px; } }
+.VPHero .image-src { max-width: 180px; max-height: 180px; border-radius: 36px; }
+
+/* shared buttons */
+.action-buttons { display: flex; gap: 0.75em; justify-content: center; flex-wrap: wrap; margin: 1em auto 0.5em; }
+.action-button {
+  display: inline-block; border: 1px solid transparent; text-align: center; font-weight: 600;
+  white-space: nowrap; border-radius: 20px; padding: 0 20px; line-height: 38px; font-size: 14px;
+  transition: color .25s, border-color .25s, background-color .25s;
+}
+.vp-doc .action-button:hover, .action-button:hover { text-decoration: none; }
+.action-button.primary { border-color: var(--vp-button-brand-border); color: var(--vp-button-brand-text); background-color: var(--vp-button-brand-bg); }
+.action-button.primary:hover { background-color: var(--vp-button-brand-hover-bg); color: var(--vp-button-brand-hover-text); }
+.action-button.secondary { border-color: var(--vp-button-alt-border); color: var(--vp-button-alt-text); background-color: var(--vp-button-alt-bg); }
+.action-button.secondary:hover { background-color: var(--vp-button-alt-hover-bg); }
+.action-button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+.small-note { display: block; text-align: center; font-size: 0.78rem; color: var(--vp-c-text-2); margin: 0.5em auto 1em; }
